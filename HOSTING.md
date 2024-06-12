@@ -31,6 +31,7 @@ yarn build && yarn start
 ## What does Github Actions do?
 If there is a push or merge on main Github Actions automatically updates the server and restarts it with the new updates.
 ## How to enable
+- If tmux is not installed on your server either install it or update updateWebsite script accordingly
 - Create sudo ssh useraccount named ghactions 
 - Create ssh keypair
 - Create .ssh folder in ghactions folder. There create an authorized_keys file
