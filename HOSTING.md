@@ -26,3 +26,24 @@ cd hyperrealistic_indoor_streetview
 # this will start the server, by default using port 3000
 yarn build && yarn start
 ```
+
+# Install with Github Actions updates
+## What does Github Actions do?
+If there is a push or merge on main Github Actions automatically updates the server and restarts it with the new updates.
+## How to enable
+- Create sudo ssh useraccount named ghactions 
+- Create ssh keypair
+- Create .ssh folder in ghactions folder. There create an authorized_keys file
+- Add public key to authorized_keys
+- Save private key as ``PRIVATEKEY<Your name>`` on Github secrets
+- Add your ip as ``HOST<Your name>`` on Github secrets
+- Copy ``updateWebsite.yml`` file and rename it as ``updateWebsite<Your name>.yml``
+- In your new .yml file replace all instances of ``secrets.HOST`` and ``secrets.PRIVATEKEY`` with your secrets
+- Install for the first time as above in the ghactions folder
+- Enjoy automatic updates to your server :)
+## Known Problems
+If there is a problem with the ssh connection failing, make sure to set the right permission for ghactions user in the ghactions folder and the .ssh folder by setting them to:
+```
+chmod /home/ghactions 755
+chmod /home/ghactions/.ssh 644
+```
