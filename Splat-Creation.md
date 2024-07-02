@@ -3,9 +3,9 @@
 - Upload your Data to the cluster using scp (scp -r /path/to/your/images/ username@servername:/path/to/save/your/images/)
 - connect to the cluster using ssh
 - find a unoccupied pool using "pool-smi"
-- Activate Nerfstudio
- (source ~/.bashrc
-  conda activate nerfstudio)
+- Activate Nerfstudio:
+   - source ~/.bashrc
+   - conda activate nerfstudio
 - start the preprocessing using COLMAP ( ns-process-data images --data /path/to/save/your/images/ --output-dir /new/path/to/processed/images/)
 - check if the pool is still unoccupied (pool-smi)
 - Start the training (ns-train splatfacto --data /new/path/to/processed/images/ --output-dir ./outputs)
