@@ -6,7 +6,7 @@
 - Activate Nerfstudio:
    - source ~/.bashrc
    - conda activate nerfstudio
-- start the preprocessing using COLMAP ( ns-process-data images --data /path/to/save/your/images/ --output-dir /new/path/to/processed/images/)
+- start the preprocessing using COLMAP ( ns-process-data {images/video} --data /path/to/save/your/images/ --output-dir /new/path/to/processed/images/)
 - check if the pool is still unoccupied (pool-smi)
 - Start the training (ns-train splatfacto --data /new/path/to/processed/images/ --output-dir ./outputs)
 - Export the splat (ns-export gaussian-splat --load-config outputs/...[experiment_path].../config.yml --output-dir ./exports/splat)
