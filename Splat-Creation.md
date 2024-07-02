@@ -1,5 +1,5 @@
 - download pictures from google bucket using CLI
-- convert to jpg if needes
+- convert to jpg if needed
 - Download folder using "gsutil -m cp -r gs://bucket-name "{path to local existing folder}""
 - Upload your Data to the cluster using scp (scp -r /path/to/your/images/ username@servername:/path/to/save/your/images/)
 - connect to the cluster using ssh
