@@ -49,5 +49,8 @@ chmod /home/ghactions 755
 chmod /home/ghactions/.ssh 644
 ```
 # Using Dockerfile
-- A dockerfile exists under fabiuni/teamprojekt
+A dockerimage exists under ```fabiuni/teamprojekt```. It is currently pretty large (around 800MB) so be prepared for a bit of a download. If it is not up to date, either write me or create your own like below.
 - If you have docker installed, use ```docker run -dp:3000:3000 fabiuni/teamprojekt```
+
+## Creating your own dockerimage of the project
+- If you don't have docker installed, [install docker](https://docs.docker.com/desktop/install/windows-install/)
