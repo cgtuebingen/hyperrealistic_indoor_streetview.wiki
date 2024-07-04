@@ -54,3 +54,8 @@ A dockerimage exists under ```fabiuni/teamprojekt```. It is currently pretty lar
 
 ## Creating your own dockerimage of the project
 - If you don't have docker installed, [install docker](https://docs.docker.com/desktop/install/windows-install/)
+- clone the git repo to your machine
+- Make sure there are no splats in the public folder
+- Use ```docker build <your image-name>``` in the project directory to build the image
+- Replace the name of the dockerimage in the docker compose file with your imagename
+- Place the docker-compose.yml in any directory that contains a folder called public that contains your splats and ```docker-compose up``` to start the container with your splats
