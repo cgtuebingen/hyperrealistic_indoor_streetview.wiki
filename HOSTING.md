@@ -48,3 +48,6 @@ If there is a problem with the ssh connection failing, make sure to set the righ
 chmod /home/ghactions 755
 chmod /home/ghactions/.ssh 644
 ```
+# Using Dockerfile
+- A dockerfile exists under fabiuni/teamprojekt
+- If you have docker installed, use ```docker run -dp:3000:3000 fabiuni/teamprojekt```
