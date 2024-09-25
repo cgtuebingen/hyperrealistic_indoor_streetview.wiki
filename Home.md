@@ -11,31 +11,7 @@ In order to create your own gaussian splat for the web, we have to go through so
 - [Preprocessing](#preprocessing)
 - [Training](#training)
 - [Application](#application)
-
-# Update: 02.05
-> Issues regarding SSH Conection
-
-Use tmux to run a task on the server without relying on the SSH connection. After connecting to the server run the following commant to start a tmux session:
-```bash
-tmux new -s mysession
-```
-
-After starting the tmux session you can run the training command or installation in the tmux session. You can detach from the tmux session by pressing `ctrl + b` and then `d`. Or simply close the terminal. Your tmux session will still run in the background.
-
-After disconnecting from the server you can reconnect to the server and reattach to the tmux session. First connect to the server and then run the following command to list all tmux sessions:
-```bash
-tmux attach-session -t mysession
-```
-You can also have multiple sessions, just use different names for the sessions. 
-
-
 # Installation
-First, we need to setup our local and server environments. We will setup our local environment to run the web server and display the gaussian splat in our web browser. For the server setup we will use the cluster of computer graphics at the University of Tübingen. We will optimize the gaussian splats in the cluster and download the optimized splats to display them in our web browser.
-
-<img width="1376" alt="Pipeline" src="https://github.com/cgtuebingen/hyperrealistic_indoor_streetview/assets/9963865/4cae9848-95b7-4f88-a42e-09e14cb501ba">
-
-> This installtion process might be lengthy and require some time. However, it is important that every one of you once understands the full pipeline of the project. Help is always available in the discord channel. Help each other first and if no one can help, ask me.
-
 ## Local Setup
 We need to prepare our local environment to run the web server and display the gaussian splat in our web browser. We will use [React](https://react.dev/) in combination with [React Three Fiber](https://docs.pmnd.rs/react-three-fiber/getting-started/introduction) to do so. I will provide the full code for that, so you only have to setup your environment to allow the code to run.
 
@@ -78,18 +54,8 @@ yarn dev
 
 Goto `http://localhost:5173/` (might be different for you) in your web browser to see the web application running. You should see a first gaussian splatting scene I created for you.
 
-
-
 ## Server Setup
-We will use the cluster of computer graphics at the University of Tübingen to train our gaussian splatting scene. On the server we will first setup our [python](https://www.anaconda.com/download) environment and then install [nerfstudio](https://docs.nerf.studio/) to train our gaussian splatting scene.
-
-### Connecting to the cluster
-We have a full tutorial and cheatsheet on how to connect to the cluster. As I cannot share it publicly, you will find the `ssh_and_vnc.pdf` in the web page linked in the Discord channel or email you received. Complete steps 1-4 (including 4) before continuing with the next steps.
-
-> Important: Complete the steps 1-4 (including 4) before continuing with the next steps.
-
-### Python environment
-Next we will install miniconda to manage our python environment. Be sure that you connected to the cluster and are on one of the pool-machines (e.g. `cgpool1801,...,cgpool1803` or `cgpool1900,...,cgpool1915` or `cgpoolsand1900,...,cgpoolsand1907`).
+We will need a server with a graphics card (use atleast a RTX 2080Ti) to train our gaussian splatting scene. On the server we will first setup our [python](https://www.anaconda.com/download) environment and then install [nerfstudio](https://docs.nerf.studio/) to train our gaussian splatting scene.
 
 These five commands quickly and quietly install the latest 64-bit version of the installer and then clean up after themselves (enter them one after the other):
 ```bash
@@ -111,7 +77,6 @@ touch ~/.bashrc
 echo "source ~/miniconda3/etc/profile.d/conda.sh" >> ~/.bashrc
 source ~/.bashrc
 ```
-
 
 ### Nerfstudio
 Next we will install [nerfstudio](https://docs.nerf.studio/) to train our gaussian splatting scene.
@@ -151,17 +116,19 @@ The first step is to get the data. In our case of inverse rendering we need imag
 - Check that the room is well lit and there are no moving objects.
 - Take rouhgly 80-140 pictures of your room from different angles and positions.
 
+More Information can be found [here](DATA-ACQUISITION)
+
 
 # Preprocessing
 In the next step we will preprocess the images to retreive camera poses and intrinsics for the images.We will use [COLMAP](https://colmap.github.io/) to do so. Neatly it is already installed on the cluster and can be interfaced with Nerfstudio.
 
 #### Upload your images to the cluster
-First, we need to upload the images to the cluster. You can use `scp` to upload the images to the cluster:
+First, we need to upload the images to the server. You can use `scp` to upload the images to the server:
 
 ```bash
 scp -r /path/to/your/images/ username@servername:/path/to/save/your/images/
 ```
-Replace `/path/to/your/images/` with the path to your images on your local machine and `/path/to/save/your/images/` with the path to save your images on the cluster. Furthermore replace `username` with your username and `servername` with a viable servername (e.g. `cgcontact` or `cgpool1801,...,cgpool1803` or `cgpool1900,...,cgpool1915` or `cgpoolsand1900,...,cgpoolsand1907`).
+Replace `/path/to/your/images/` with the path to your images on your local machine and `/path/to/save/your/images/` with the path to save your images on the cluster. Furthermore replace `username` with your username and `servername` with a viable servername.
 
 > Alternatively if you are using visual studio code you can use the `Remote - SSH` extension to connect to the cluster and upload the images directly from the editor.
 
@@ -174,11 +141,7 @@ Replace `/path/to/save/your/images/` with the path to your images on the cluster
 
 
 # Training
-Before starting the training be sure to be connected to the cluster and on one of the pool-machines (e.g. `cgpool1801,...,cgpool1803` or `cgpool1900,...,cgpool1915` or `cgpoolsand1900,...,cgpoolsand1907`). Before starting a training always check the available resources on the cluster with the following command:
-```bash
-pool-smi
-```
-If you are sure that no one is using the cluster you can start the training with the following command (use atleast a RTX 2080Ti):
+You can start the training with the following command:
 ```bash
 ns-train splatfacto --data /new/path/to/processed/images/ --output-dir ./outputs
 ```
