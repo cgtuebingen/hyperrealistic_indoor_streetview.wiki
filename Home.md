@@ -1,15 +1,6 @@
 # Hyperrealistic Indoor Street View
 
-<p align="left">
-  <strong>
-    Exercise: getting familiar with the pipeline
-  </strong>
-</p>
-
-https://github.com/cgtuebingen/hyperrealistic_indoor_streetview/assets/9963865/0a519b96-e1d7-40c6-86f7-8eb69c25e82e
-
-
-# Overview
+## Overview
 In order to create your own gaussian splat for the web, we have to go through some steps. That require setup on your local machine and the cluster from the university.
 
 
