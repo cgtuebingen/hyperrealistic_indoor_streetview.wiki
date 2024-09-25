@@ -115,24 +115,24 @@ More Information can be found [here](DATA-ACQUISITION)
 
 
 # Preprocessing
-In the next step we will preprocess the images to retreive camera poses and intrinsics for the images.We will use [COLMAP](https://colmap.github.io/) to do so. Neatly it is already installed on the cluster and can be interfaced with Nerfstudio.
+In the next step we will preprocess the images to retreive camera poses and intrinsics for the images.We will use [COLMAP](https://colmap.github.io/) to do so. Neatly it is already installed on the server and can be interfaced with Nerfstudio.
 
-#### Upload your images to the cluster
+#### Upload your images to the server
 First, we need to upload the images to the server. You can use `scp` to upload the images to the server:
 
 ```bash
 scp -r /path/to/your/images/ username@servername:/path/to/save/your/images/
 ```
-Replace `/path/to/your/images/` with the path to your images on your local machine and `/path/to/save/your/images/` with the path to save your images on the cluster. Furthermore replace `username` with your username and `servername` with a viable servername.
+Replace `/path/to/your/images/` with the path to your images on your local machine and `/path/to/save/your/images/` with the path to save your images on the server. Furthermore replace `username` with your username and `servername` with a viable servername.
 
-> Alternatively if you are using visual studio code you can use the `Remote - SSH` extension to connect to the cluster and upload the images directly from the editor.
+> Alternatively if you are using visual studio code you can use the `Remote - SSH` extension to connect to the server and upload the images directly from the editor.
 
 #### Preprocessing
 Run the following command to preprocess the images with COLMAP:
 ```bash
  ns-process-data images --data /path/to/save/your/images/ --output-dir /new/path/to/processed/images/
 ```
-Replace `/path/to/save/your/images/` with the path to your images on the cluster and `/new/path/to/processed/images/` with the path to save your processed images on the cluster.
+Replace `/path/to/save/your/images/` with the path to your images on the server and `/new/path/to/processed/images/` with the path to save your processed images on the server.
 
 
 # Training
@@ -145,7 +145,7 @@ ns-train splatfacto --data /new/path/to/processed/images/ --output-dir ./outputs
 
 <img width="1493" alt="Nerfstudio Viewer" src="https://github.com/cgtuebingen/hyperrealistic_indoor_streetview/assets/9963865/39ad1ef7-49c9-43b2-8fb1-159b3037ee73">
 
-> (Optional) You can also visualize the training progress by using the nerfstudio viewer. Create a port forwarding for the cluster and open the viewer in your web browser. Run this command on your local machine (not on the cluster) or use the VS Code port forwarding: 
+> (Optional) You can also visualize the training progress by using the nerfstudio viewer. Create a port forwarding for the server and open the viewer in your web browser. Run this command on your local machine (not on the server) or use the VS Code port forwarding: 
 > ```bash
 > ssh -L 7007:127.0.0.1:7007  servername
 > ```
@@ -168,7 +168,7 @@ First, we need to download the optimized scene to our local machine. You can do 
 ```bash
 scp -r username@servername:./exports/splat/splat.ply /.../hyperrealistic_indoor_streetview/
 ```
-> Again if you are using visual studio code you can use the `Remote - SSH` extension to connect to the cluster and download the optimized scene directly from the editor.
+> Again if you are using visual studio code you can use the `Remote - SSH` extension to connect to the server and download the optimized scene directly from the editor.
 
 #### Display the optimized scene
 After downloading the optimized scene you can display the scene in your web browser. But before that, we need to convert our `splat.ply` file to a `scene.splat` file. Be sure to have the `splat.ply` file in the root directory of the repository. You can convert the `splat.ply` file to a `scene.splat` file by running the following command in the root directory of the repository:
@@ -183,4 +183,4 @@ yarn dev
 
 <img width="1456" alt="Bildschirmfoto 2024-04-25 um 11 23 47" src="https://github.com/cgtuebingen/hyperrealistic_indoor_streetview/assets/9963865/18208e63-a278-4b22-b92b-1b3b0b01bbfe">
 
-Go to `http://localhost:5173/` (might be different for you) in your web browser to see the web application running. You should see the optimized gaussian splatting scene you trained on the cluster. Navigate with your mouse and zoom, see [here](https://github.com/pmndrs/drei?tab=readme-ov-file#controls) for full controls. 
+Go to `http://localhost:5173/` (might be different for you) in your web browser to see the web application running. You should see the optimized gaussian splatting scene you trained on the server. Navigate with your mouse and zoom, see [here](https://github.com/pmndrs/drei?tab=readme-ov-file#controls) for full controls. 
